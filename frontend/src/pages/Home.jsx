@@ -20,6 +20,7 @@ import {
 import { LoginModal } from "../components/LoginModel";
 import QuarterCircleOrbit from "../components/QuarterCircleOrbit";
 import ThemeToggle from "../components/ThemeToggle";
+import { MagneticText } from "@/components/ui/morphing-cursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -837,16 +838,20 @@ export default function Home({ user, setUser }) {
               </div>
 
               {/* Main Headline with Clean Overflow Reveal */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight text-[#141414] dark:text-white leading-[1.05]">
+              <h1 className="text-[#141414] dark:text-white leading-[1.05]">
                 <div className="overflow-hidden">
-                  <span className="gsap-title-line inline-block">
-                    Forge Your Career.
-                  </span>
+                  <MagneticText
+                    text="Forge Your Career."
+                    hoverText="Shape Your Future."
+                    className="gsap-title-line text-[#141414] dark:text-white"
+                  />
                 </div>
-                <div className="overflow-hidden">
-                  <span className="gsap-title-line inline-block">
-                    Land Top-Tier Offers.
-                  </span>
+                <div className="overflow-hidden mt-1">
+                  <MagneticText
+                    text="Land Top-Tier Offers."
+                    hoverText="Unlock Elite Roles."
+                    className="gsap-title-line text-[#141414] dark:text-white"
+                  />
                 </div>
               </h1>
 
