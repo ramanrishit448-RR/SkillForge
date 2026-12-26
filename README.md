@@ -31,7 +31,7 @@
 ## 📖 Table of Contents
 
 - [🌟 Overview](#-overview)
-- [🥊 Why SkillForge Outperforms Traditional Platforms](#-why-skillforge-outperforms-traditional-platforms)
+- [🧩 What Makes SkillForge Unique](#-what-makes-skillforge-unique)
 - [🏛️ System Architecture](#️-system-architecture)
 - [🛠️ Deep-Dive Tech Stack](#️-deep-dive-tech-stack)
 - [📂 Detailed Project Structure](#-detailed-project-structure)
@@ -51,15 +51,30 @@ From live AI-proctored technical coding interviews in Monaco Editor to high-prec
 
 ---
 
-## 🥊 Why SkillForge Outperforms Traditional Platforms
+## 🧩 What Makes SkillForge Unique
 
-| Dimension | Traditional Platforms (LeetCode, HackerRank, TopCV) | Standard AI Wrappers (ChatGPT prompts, basic resume tools) | ⚡ **SkillForge Platform** |
-| :--- | :--- | :--- | :--- |
-| **Interview Experience** | Static problem prompts with fixed test cases; zero conversational or architectural questioning. | Disconnected chat prompts; loses context, no live code editor, no audio/visual simulation. | **Context-Aware AI Mock Interviews**: Autonomous multi-turn agent with live code execution via Monaco Editor, evaluating logic, syntax, edge cases, and soft skills in real time. |
-| **Resume Analysis** | Simple keyword regex matching; misses contextual synonyms and modern ATS ranking algorithms. | Generic text dumps without vector embeddings or actionable benchmark metrics. | **Semantic ATS Vector Scoring**: Utilizes **Google Gemini 2.0** embeddings to cross-reference resumes against real job descriptions and industry taxonomies. |
-| **Learning Roadmaps** | Static, outdated PDFs or static articles written years ago that never update. | Unverified LLM text roadmaps with hallucinated or broken external URLs. | **Dynamic Agentic Roadmaps**: Powered by **LangGraph**, verified real-time web search (**Tavily**), and curated video tutorials (**YouTube Data API v3**). |
-| **System Architecture** | Legacy monoliths or opaque black-box APIs with high downtime and scaling limits. | Single-file Express servers or fragile serverless functions with cold-start lags. | **Production Microservices**: Independent scalable microservices behind an API Gateway, backed by **Upstash Redis** distributed caching and isolated MongoDB instances. |
-| **Monetization & Access** | Expensive monthly recurring subscriptions ($35 - $150/month) with lock-ins. | Clunky manual credit purchasing with fragile payment verifications. | **Transparent Coin Economics**: Powered by **Razorpay** with automated webhook cryptographic signature validation and instant Redis session coin hydration. |
+SkillForge is designed as a connected career-preparation workflow rather than a collection of isolated tools. A candidate can move from resume analysis to interview practice and structured learning in one account, while progress and access are managed through the same platform.
+
+| What it brings together | Why it matters |
+| :--- | :--- |
+| **AI-guided interview sessions** | Interview flows are supported by agent-based LangChain/LangGraph logic and conversational follow-up instead of presenting only a fixed list of questions. |
+| **Practice with a code workspace** | Monaco Editor gives candidates a familiar in-browser coding environment, with JavaScript execution and language guidance for other supported languages. |
+| **Resume analysis and building** | Resume upload, parsing, structured resume data, AI analysis, and resume-building features support both evaluation and iteration. |
+| **Personalized roadmaps** | Roadmap generation is organized as a goal-oriented learning journey rather than an undifferentiated answer or static PDF. |
+| **One end-to-end account experience** | Clerk identity, Redis-backed application sessions, Razorpay purchases, and coin-based access connect authentication and usage in the same experience. |
+| **Modular backend domains** | Auth, interview, resume, roadmap, and billing capabilities are separated into service areas while the primary local gateway exposes them through one API. |
+
+### A more complete preparation loop
+
+Many platforms specialize in only one activity: coding problems, resume checks, or general AI chat. SkillForge aims to connect those activities:
+
+- Prepare a resume, then assess it with AI-assisted analysis.
+- Practice role-specific interviews and submit answers for feedback.
+- Use Monaco Editor while working through technical interview prompts.
+- Generate a roadmap from an identified goal or skill gap.
+- Manage access through a credit/coin model instead of keeping every feature in a separate workflow.
+
+SkillForge's differentiator is this combination of **career-specific workflows, AI assistance, practical coding tools, and integrated account/billing capabilities**—not merely an AI wrapper placed over a static question bank.
 
 ---
 
