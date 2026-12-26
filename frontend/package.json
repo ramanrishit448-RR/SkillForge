@@ -29,7 +29,8 @@
     "react-router-dom": "^7.18.0",
     "react-to-print": "^3.3.0",
     "recharts": "^3.8.1",
-    "tailwindcss": "^4.3.1"
+    "tailwindcss": "^4.3.1",
+    "vecteur": "^0.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

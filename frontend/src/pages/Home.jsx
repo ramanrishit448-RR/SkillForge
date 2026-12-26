@@ -21,6 +21,7 @@ import { LoginModal } from "../components/LoginModel";
 import QuarterCircleOrbit from "../components/QuarterCircleOrbit";
 import ThemeToggle from "../components/ThemeToggle";
 import { MagneticText } from "@/components/ui/morphing-cursor";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1070,88 +1071,83 @@ export default function Home({ user, setUser }) {
         </section>
 
         {/* ── MULTI-AGENT FLEET SECTION ── */}
-        <section id="agents" className="py-20 border-t border-[#E6E2D8] dark:border-[#222634]">
-          <div className="max-w-5xl mx-auto">
-            <div className="gsap-agent-header text-center max-w-xl mx-auto mb-14">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-black/40 dark:text-white/40 block mb-2">
-                Multi-Agent Architecture
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
-                Specialized Agents For Every Step
-              </h2>
-              <p className="text-xs sm:text-sm text-black/50 dark:text-white/60 mt-3 leading-relaxed">
-                Autonomous AI micro-agents working together in a unified pipeline to prepare you for senior roles.
-              </p>
-            </div>
+        <MagneticCursor
+          magneticFactor={0.08}
+          lerpAmount={0.14}
+          blendMode="normal"
+          cursorColor="#141414"
+          cursorClassName="dark:!bg-[#F0ECE1]"
+          contrastBoost={1}
+          cursorSize={20}
+          hoverPadding={6}
+          zIndex={1}
+        >
+          <section id="agents" className="py-20 border-t border-[#E6E2D8] dark:border-[#222634]">
+            <div className="max-w-5xl mx-auto">
+              <div className="gsap-agent-header text-center max-w-xl mx-auto mb-14">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-black/40 dark:text-white/40 block mb-2">
+                  Multi-Agent Architecture
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+                  Specialized Agents For Every Step
+                </h2>
+                <p className="text-xs sm:text-sm text-black/50 dark:text-white/60 mt-3 leading-relaxed">
+                  Autonomous AI micro-agents working together in a unified pipeline to prepare you for senior roles.
+                </p>
+              </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  icon: <FiFileText size={16} />,
-                  name: "Resume Agent",
-                  badge: "Semantic ATS",
-                  desc: "Indexes resumes in Qdrant Vector DB with Google Gemini reasoning to identify critical keyword and architectural gaps.",
-                },
-                {
-                  icon: <FiVideo size={16} />,
-                  name: "Interview Agent",
-                  badge: "Proctored Simulator",
-                  desc: "Conducts realistic multi-turn technical coding and HR simulations with live Monaco Editor execution.",
-                },
-                {
-                  icon: <FiBarChart2 size={16} />,
-                  name: "Feedback Agent",
-                  badge: "Logic & Code Diagnostics",
-                  desc: "Evaluates edge cases, algorithmic efficiency, and communication clarity to return structured grading reports.",
-                },
-                {
-                  icon: <FiMap size={16} />,
-                  name: "Roadmap Agent",
-                  badge: "Agentic Curricula",
-                  desc: "Builds custom multi-week learning paths backed by real-time web verification and YouTube tutorials.",
-                },
-              ].map((agent) => (
-                <div
-                  key={agent.name}
-                  onMouseEnter={(e) => {
-                    gsap.to(e.currentTarget, {
-                      y: -6,
-                      borderColor: "rgba(224, 90, 62, 0.5)",
-                      boxShadow: "0 10px 25px -5px rgba(0,0,0,0.12)",
-                      duration: 0.25,
-                      ease: "power2.out",
-                    });
-                  }}
-                  onMouseLeave={(e) => {
-                    gsap.to(e.currentTarget, {
-                      y: 0,
-                      borderColor: "",
-                      boxShadow: "",
-                      duration: 0.35,
-                      ease: "power2.out",
-                    });
-                  }}
-                  className="gsap-agent-card rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white dark:bg-[#141722] p-5 shadow-xs flex flex-col justify-between transition-colors cursor-default"
-                >
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] dark:bg-[#1C2030] border border-[#E6E2D8] dark:border-[#282E40] flex items-center justify-center text-[#141414] dark:text-white mb-3.5">
-                      {agent.icon}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  {
+                    icon: <FiFileText size={16} />,
+                    name: "Resume Agent",
+                    badge: "Semantic ATS",
+                    desc: "Indexes resumes in Qdrant Vector DB with Google Gemini reasoning to identify critical keyword and architectural gaps.",
+                  },
+                  {
+                    icon: <FiVideo size={16} />,
+                    name: "Interview Agent",
+                    badge: "Proctored Simulator",
+                    desc: "Conducts realistic multi-turn technical coding and HR simulations with live Monaco Editor execution.",
+                  },
+                  {
+                    icon: <FiBarChart2 size={16} />,
+                    name: "Feedback Agent",
+                    badge: "Logic & Code Diagnostics",
+                    desc: "Evaluates edge cases, algorithmic efficiency, and communication clarity to return structured grading reports.",
+                  },
+                  {
+                    icon: <FiMap size={16} />,
+                    name: "Roadmap Agent",
+                    badge: "Agentic Curricula",
+                    desc: "Builds custom multi-week learning paths backed by real-time web verification and YouTube tutorials.",
+                  },
+                ].map((agent) => (
+                  <div
+                    key={agent.name}
+                    data-magnetic
+                    className="gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#FDFBF7] dark:bg-[#141722] dark:hover:bg-[#191D2C] hover:border-[#E05A3E]/45 p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
+                  >
+                    <div>
+                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] dark:bg-[#1C2030] border border-[#E6E2D8] dark:border-[#282E40] flex items-center justify-center text-[#141414] dark:text-white mb-3.5">
+                        {agent.icon}
+                      </div>
+                      <h3 className="font-bold text-sm text-[#141414] dark:text-white mb-0.5">
+                        {agent.name}
+                      </h3>
+                      <span className="text-[10px] font-mono text-black/40 dark:text-white/40 uppercase tracking-wider block mb-2.5">
+                        {agent.badge}
+                      </span>
+                      <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed font-normal">
+                        {agent.desc}
+                      </p>
                     </div>
-                    <h3 className="font-bold text-sm text-[#141414] dark:text-white mb-0.5">
-                      {agent.name}
-                    </h3>
-                    <span className="text-[10px] font-mono text-black/40 dark:text-white/40 uppercase tracking-wider block mb-2.5">
-                      {agent.badge}
-                    </span>
-                    <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed font-normal">
-                      {agent.desc}
-                    </p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </MagneticCursor>
 
         {/* ── ARCHITECTURAL ADVANTAGES INFINITE SCROLL MARQUEE ── */}
         <section
