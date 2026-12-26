@@ -364,11 +364,10 @@ function SwitchableAiTeamStack() {
                   e.stopPropagation();
                   shuffleTo(idx);
                 }}
-                className={`h-1 rounded-full transition-all cursor-pointer ${
-                  activeIdx === idx
-                    ? "w-5 bg-[#141414] dark:bg-white"
-                    : "w-2 bg-black/15 dark:bg-white/20 hover:bg-black/30 dark:hover:bg-white/40"
-                }`}
+                className={`h-1 rounded-full transition-all cursor-pointer ${activeIdx === idx
+                  ? "w-5 bg-[#141414] dark:bg-white"
+                  : "w-2 bg-black/15 dark:bg-white/20 hover:bg-black/30 dark:hover:bg-white/40"
+                  }`}
                 title={`Switch to ${m.name}`}
               />
             ))}
@@ -433,11 +432,10 @@ function CollapsibleNavbar({ onLoginClick, onGetStartedClick }) {
         className="hidden md:block fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
       >
         <div
-          className={`bg-white/95 dark:bg-[#12141C]/95 backdrop-blur-md border border-[#E6E2D8] dark:border-[#222634] shadow-[0_12px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
-            isExpandedDesktop
-              ? "w-[92vw] max-w-4xl h-13 rounded-full px-6"
-              : "w-13 h-13 rounded-full p-0 justify-center cursor-pointer hover:shadow-lg hover:border-[#141414]/30 dark:hover:border-white/30 hover:scale-105"
-          }`}
+          className={`bg-white/95 dark:bg-[#12141C]/95 backdrop-blur-md border border-[#E6E2D8] dark:border-[#222634] shadow-[0_12px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${isExpandedDesktop
+            ? "w-[92vw] max-w-4xl h-13 rounded-full px-6"
+            : "w-13 h-13 rounded-full p-0 justify-center cursor-pointer hover:shadow-lg hover:border-[#141414]/30 dark:hover:border-white/30 hover:scale-105"
+            }`}
           title={!isExpandedDesktop ? "Hover to expand menu" : ""}
         >
           {/* Brand */}
@@ -943,11 +941,10 @@ export default function Home({ user, setUser }) {
                       <li key={item.id}>
                         <button
                           onClick={() => setActiveTab(item.id)}
-                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left cursor-pointer ${
-                            activeTab === item.id
-                              ? "bg-white dark:bg-[#1C2030] text-[#141414] dark:text-white shadow-xs border border-[#E6E2D8] dark:border-[#282E40]"
-                              : "text-black/60 dark:text-white/60 hover:text-[#141414] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
-                          }`}
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left cursor-pointer ${activeTab === item.id
+                            ? "bg-white dark:bg-[#1C2030] text-[#141414] dark:text-white shadow-xs border border-[#E6E2D8] dark:border-[#282E40]"
+                            : "text-black/60 dark:text-white/60 hover:text-[#141414] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
+                            }`}
                         >
                           {item.icon}
                           {item.label}
@@ -1074,13 +1071,14 @@ export default function Home({ user, setUser }) {
         <MagneticCursor
           magneticFactor={0.08}
           lerpAmount={0.14}
-          blendMode="normal"
-          cursorColor="#141414"
-          cursorClassName="dark:!bg-[#F0ECE1]"
+          blendMode="exclusion"
+          cursorColor="#FFFFFF"
           contrastBoost={1}
-          cursorSize={20}
+          cursorSize={32}
           hoverPadding={6}
-          zIndex={1}
+          zIndex={9999}
+          behindOnHover
+          scoped
         >
           <section id="agents" className="py-20 border-t border-[#E6E2D8] dark:border-[#222634]">
             <div className="max-w-5xl mx-auto">
@@ -1126,19 +1124,20 @@ export default function Home({ user, setUser }) {
                   <div
                     key={agent.name}
                     data-magnetic
-                    className="gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#FDFBF7] dark:bg-[#141722] dark:hover:bg-[#191D2C] hover:border-[#E05A3E]/45 p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
+                    data-magnetic-color="#ffffffff"
+                    className="group gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#141414] hover:border-[#141414] dark:bg-[#141722] dark:hover:bg-white dark:hover:border-white p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
                   >
                     <div>
-                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] dark:bg-[#1C2030] border border-[#E6E2D8] dark:border-[#282E40] flex items-center justify-center text-[#141414] dark:text-white mb-3.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] group-hover:bg-white/10 dark:bg-[#1C2030] dark:group-hover:bg-[#141414]/10 border border-[#E6E2D8] group-hover:border-white/15 dark:border-[#282E40] dark:group-hover:border-[#141414]/15 flex items-center justify-center text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-[#141414] mb-3.5 transition-colors duration-300">
                         {agent.icon}
                       </div>
-                      <h3 className="font-bold text-sm text-[#141414] dark:text-white mb-0.5">
+                      <h3 className="font-bold text-sm text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-[#141414] mb-0.5 transition-colors duration-300">
                         {agent.name}
                       </h3>
-                      <span className="text-[10px] font-mono text-black/40 dark:text-white/40 uppercase tracking-wider block mb-2.5">
+                      <span className="text-[10px] font-mono text-black/40 group-hover:text-white/50 dark:text-white/40 dark:group-hover:text-black/50 uppercase tracking-wider block mb-2.5 transition-colors duration-300">
                         {agent.badge}
                       </span>
-                      <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed font-normal">
+                      <p className="text-xs text-black/60 group-hover:text-white/75 dark:text-white/60 dark:group-hover:text-black/70 leading-relaxed font-normal transition-colors duration-300">
                         {agent.desc}
                       </p>
                     </div>

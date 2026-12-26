@@ -24,6 +24,7 @@ interface MagneticCursorProps {
    */
   contrastBoost?: number;
   zIndex?: number;
+  behindOnHover?: boolean;
 }
 
 interface CursorState {
@@ -54,6 +55,7 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
   maxScaleY = 0.3,
   contrastBoost = 1.5, // 1.5x contrast boost by default
   zIndex = 9999,
+  behindOnHover = false,
 }) => {
   const cursorRef = useRef<HTMLDivElement>(null);
   const cursorStateRef = useRef<CursorState | null>(null);
@@ -160,7 +162,7 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
     const onMouseMove = (event: PointerEvent) => {
       const state = cursorStateRef.current;
       if (!state) return;
-      
+
       state.pos.target.x = event.clientX;
       state.pos.target.y = event.clientY;
 
@@ -175,7 +177,7 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
 
     const handleMouseLeave = () => gsap.to(cursorEl, { opacity: 0, duration: 0.3 });
     const handleMouseEnter = () => gsap.to(cursorEl, { opacity: 1, duration: 0.3 });
-    const handleClick = (event: MouseEvent) => {};
+    const handleClick = (event: MouseEvent) => { };
 
     gsap.ticker.add(update);
     window.addEventListener('pointermove', onMouseMove);
@@ -214,6 +216,13 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
         const centerY = bounds.top + bounds.height / 2;
 
         gsap.killTweensOf(cursorEl);
+        if (behindOnHover) {
+          gsap.set(cursorEl, {
+            zIndex: 1,
+            mixBlendMode: 'normal',
+            boxShadow: '0 0 0 1px rgba(20, 20, 20, 0.12), 0 12px 30px -8px rgba(0, 0, 0, 0.15)',
+          });
+        }
         gsap.to(cursorEl, {
           x: centerX,
           y: centerY,
@@ -252,6 +261,13 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
         yTo(0);
 
         gsap.killTweensOf(cursorEl);
+        if (behindOnHover) {
+          gsap.set(cursorEl, {
+            zIndex: 1,
+            mixBlendMode: 'normal',
+            boxShadow: '0 0 0 1px rgba(20, 20, 20, 0.12), 0 12px 30px -8px rgba(0, 0, 0, 0.15)',
+          });
+        }
         gsap.to(cursorEl, {
           width: cursorSize,
           height: cursorSize,
@@ -262,7 +278,12 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
           duration: detachDuration,
           ease: 'power3.out',
           overwrite: 'all',
-          onComplete: () => { state.isDetaching = false; },
+          onComplete: () => {
+            state.isDetaching = false;
+            if (behindOnHover) {
+              gsap.set(cursorEl, { zIndex, mixBlendMode: blendMode, boxShadow: 'none' });
+            }
+          },
         });
       };
 
@@ -308,7 +329,7 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
       window.removeEventListener('click', handleClick);
       cleanupFunctions.forEach((cleanup) => cleanup());
     };
-  }, [disableOnTouch, isTouchDevice, hoverPadding, hoverAttribute, cursorColor, shape]);
+  }, [disableOnTouch, isTouchDevice, hoverPadding, hoverAttribute, cursorColor, shape, behindOnHover, blendMode, zIndex]);
 
   if (disableOnTouch && isTouchDevice) return <>{children}</>;
 
