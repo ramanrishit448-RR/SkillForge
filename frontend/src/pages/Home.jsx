@@ -1125,19 +1125,19 @@ export default function Home({ user, setUser }) {
                     key={agent.name}
                     data-magnetic
                     data-magnetic-color="#ffffffff"
-                    className="group gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#141414] hover:border-[#141414] dark:bg-[#141722] dark:hover:bg-white dark:hover:border-white p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
+                    className="group gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#141414] hover:border-[#141414] dark:bg-[#141722] dark:hover:bg-black dark:hover:border-black p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
                   >
                     <div>
-                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] group-hover:bg-white/10 dark:bg-[#1C2030] dark:group-hover:bg-[#141414]/10 border border-[#E6E2D8] group-hover:border-white/15 dark:border-[#282E40] dark:group-hover:border-[#141414]/15 flex items-center justify-center text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-[#141414] mb-3.5 transition-colors duration-300">
+                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] group-hover:bg-white/10 dark:bg-[#1C2030] dark:group-hover:bg-white/10 border border-[#E6E2D8] group-hover:border-white/15 dark:border-[#282E40] dark:group-hover:border-white/15 flex items-center justify-center text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-white mb-3.5 transition-colors duration-300">
                         {agent.icon}
                       </div>
-                      <h3 className="font-bold text-sm text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-[#141414] mb-0.5 transition-colors duration-300">
+                      <h3 className="font-bold text-sm text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-white mb-0.5 transition-colors duration-300">
                         {agent.name}
                       </h3>
-                      <span className="text-[10px] font-mono text-black/40 group-hover:text-white/50 dark:text-white/40 dark:group-hover:text-black/50 uppercase tracking-wider block mb-2.5 transition-colors duration-300">
+                      <span className="text-[10px] font-mono text-black/40 group-hover:text-white/50 dark:text-white/40 dark:group-hover:text-white/50 uppercase tracking-wider block mb-2.5 transition-colors duration-300">
                         {agent.badge}
                       </span>
-                      <p className="text-xs text-black/60 group-hover:text-white/75 dark:text-white/60 dark:group-hover:text-black/70 leading-relaxed font-normal transition-colors duration-300">
+                      <p className="text-xs text-black/60 group-hover:text-white/75 dark:text-white/60 dark:group-hover:text-white/75 leading-relaxed font-normal transition-colors duration-300">
                         {agent.desc}
                       </p>
                     </div>
