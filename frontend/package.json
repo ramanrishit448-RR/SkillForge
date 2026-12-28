@@ -15,6 +15,7 @@
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.1",
     "axios": "^1.18.0",
+    "framer-motion": "^15.0.3",
     "gsap": "^3.15.0",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
@@ -28,7 +29,8 @@
     "react-router-dom": "^7.18.0",
     "react-to-print": "^3.3.0",
     "recharts": "^3.8.1",
-    "tailwindcss": "^4.3.1"
+    "tailwindcss": "^4.3.1",
+    "vecteur": "^0.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -39,6 +41,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "typescript": "^7.1.2",
     "vite": "^8.0.12"
   }
 }

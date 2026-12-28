@@ -20,6 +20,8 @@ import {
 import { LoginModal } from "../components/LoginModel";
 import QuarterCircleOrbit from "../components/QuarterCircleOrbit";
 import ThemeToggle from "../components/ThemeToggle";
+import { MagneticText } from "@/components/ui/morphing-cursor";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -362,11 +364,10 @@ function SwitchableAiTeamStack() {
                   e.stopPropagation();
                   shuffleTo(idx);
                 }}
-                className={`h-1 rounded-full transition-all cursor-pointer ${
-                  activeIdx === idx
-                    ? "w-5 bg-[#141414] dark:bg-white"
-                    : "w-2 bg-black/15 dark:bg-white/20 hover:bg-black/30 dark:hover:bg-white/40"
-                }`}
+                className={`h-1 rounded-full transition-all cursor-pointer ${activeIdx === idx
+                  ? "w-5 bg-[#141414] dark:bg-white"
+                  : "w-2 bg-black/15 dark:bg-white/20 hover:bg-black/30 dark:hover:bg-white/40"
+                  }`}
                 title={`Switch to ${m.name}`}
               />
             ))}
@@ -431,11 +432,10 @@ function CollapsibleNavbar({ onLoginClick, onGetStartedClick }) {
         className="hidden md:block fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
       >
         <div
-          className={`bg-white/95 dark:bg-[#12141C]/95 backdrop-blur-md border border-[#E6E2D8] dark:border-[#222634] shadow-[0_12px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${
-            isExpandedDesktop
-              ? "w-[92vw] max-w-4xl h-13 rounded-full px-6"
-              : "w-13 h-13 rounded-full p-0 justify-center cursor-pointer hover:shadow-lg hover:border-[#141414]/30 dark:hover:border-white/30 hover:scale-105"
-          }`}
+          className={`bg-white/95 dark:bg-[#12141C]/95 backdrop-blur-md border border-[#E6E2D8] dark:border-[#222634] shadow-[0_12px_36px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${isExpandedDesktop
+            ? "w-[92vw] max-w-4xl h-13 rounded-full px-6"
+            : "w-13 h-13 rounded-full p-0 justify-center cursor-pointer hover:shadow-lg hover:border-[#141414]/30 dark:hover:border-white/30 hover:scale-105"
+            }`}
           title={!isExpandedDesktop ? "Hover to expand menu" : ""}
         >
           {/* Brand */}
@@ -837,16 +837,20 @@ export default function Home({ user, setUser }) {
               </div>
 
               {/* Main Headline with Clean Overflow Reveal */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight text-[#141414] dark:text-white leading-[1.05]">
+              <h1 className="text-[#141414] dark:text-white leading-[1.05]">
                 <div className="overflow-hidden">
-                  <span className="gsap-title-line inline-block">
-                    Forge Your Career.
-                  </span>
+                  <MagneticText
+                    text="Forge Your Career."
+                    hoverText="Shape Your Future."
+                    className="gsap-title-line text-[#141414] dark:text-white"
+                  />
                 </div>
-                <div className="overflow-hidden">
-                  <span className="gsap-title-line inline-block">
-                    Land Top-Tier Offers.
-                  </span>
+                <div className="overflow-hidden mt-1">
+                  <MagneticText
+                    text="Land Top-Tier Offers."
+                    hoverText="Unlock Elite Roles."
+                    className="gsap-title-line text-[#141414] dark:text-white"
+                  />
                 </div>
               </h1>
 
@@ -937,11 +941,10 @@ export default function Home({ user, setUser }) {
                       <li key={item.id}>
                         <button
                           onClick={() => setActiveTab(item.id)}
-                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left cursor-pointer ${
-                            activeTab === item.id
-                              ? "bg-white dark:bg-[#1C2030] text-[#141414] dark:text-white shadow-xs border border-[#E6E2D8] dark:border-[#282E40]"
-                              : "text-black/60 dark:text-white/60 hover:text-[#141414] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
-                          }`}
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left cursor-pointer ${activeTab === item.id
+                            ? "bg-white dark:bg-[#1C2030] text-[#141414] dark:text-white shadow-xs border border-[#E6E2D8] dark:border-[#282E40]"
+                            : "text-black/60 dark:text-white/60 hover:text-[#141414] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
+                            }`}
                         >
                           {item.icon}
                           {item.label}
@@ -1065,88 +1068,85 @@ export default function Home({ user, setUser }) {
         </section>
 
         {/* ── MULTI-AGENT FLEET SECTION ── */}
-        <section id="agents" className="py-20 border-t border-[#E6E2D8] dark:border-[#222634]">
-          <div className="max-w-5xl mx-auto">
-            <div className="gsap-agent-header text-center max-w-xl mx-auto mb-14">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-black/40 dark:text-white/40 block mb-2">
-                Multi-Agent Architecture
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
-                Specialized Agents For Every Step
-              </h2>
-              <p className="text-xs sm:text-sm text-black/50 dark:text-white/60 mt-3 leading-relaxed">
-                Autonomous AI micro-agents working together in a unified pipeline to prepare you for senior roles.
-              </p>
-            </div>
+        <MagneticCursor
+          magneticFactor={0.08}
+          lerpAmount={0.14}
+          blendMode="exclusion"
+          cursorColor="#FFFFFF"
+          contrastBoost={1}
+          cursorSize={32}
+          hoverPadding={6}
+          zIndex={9999}
+          behindOnHover
+          scoped
+        >
+          <section id="agents" className="py-20 border-t border-[#E6E2D8] dark:border-[#222634]">
+            <div className="max-w-5xl mx-auto">
+              <div className="gsap-agent-header text-center max-w-xl mx-auto mb-14">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-black/40 dark:text-white/40 block mb-2">
+                  Multi-Agent Architecture
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141414] dark:text-white">
+                  Specialized Agents For Every Step
+                </h2>
+                <p className="text-xs sm:text-sm text-black/50 dark:text-white/60 mt-3 leading-relaxed">
+                  Autonomous AI micro-agents working together in a unified pipeline to prepare you for senior roles.
+                </p>
+              </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  icon: <FiFileText size={16} />,
-                  name: "Resume Agent",
-                  badge: "Semantic ATS",
-                  desc: "Indexes resumes in Qdrant Vector DB with Google Gemini reasoning to identify critical keyword and architectural gaps.",
-                },
-                {
-                  icon: <FiVideo size={16} />,
-                  name: "Interview Agent",
-                  badge: "Proctored Simulator",
-                  desc: "Conducts realistic multi-turn technical coding and HR simulations with live Monaco Editor execution.",
-                },
-                {
-                  icon: <FiBarChart2 size={16} />,
-                  name: "Feedback Agent",
-                  badge: "Logic & Code Diagnostics",
-                  desc: "Evaluates edge cases, algorithmic efficiency, and communication clarity to return structured grading reports.",
-                },
-                {
-                  icon: <FiMap size={16} />,
-                  name: "Roadmap Agent",
-                  badge: "Agentic Curricula",
-                  desc: "Builds custom multi-week learning paths backed by real-time web verification and YouTube tutorials.",
-                },
-              ].map((agent) => (
-                <div
-                  key={agent.name}
-                  onMouseEnter={(e) => {
-                    gsap.to(e.currentTarget, {
-                      y: -6,
-                      borderColor: "rgba(224, 90, 62, 0.5)",
-                      boxShadow: "0 10px 25px -5px rgba(0,0,0,0.12)",
-                      duration: 0.25,
-                      ease: "power2.out",
-                    });
-                  }}
-                  onMouseLeave={(e) => {
-                    gsap.to(e.currentTarget, {
-                      y: 0,
-                      borderColor: "",
-                      boxShadow: "",
-                      duration: 0.35,
-                      ease: "power2.out",
-                    });
-                  }}
-                  className="gsap-agent-card rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white dark:bg-[#141722] p-5 shadow-xs flex flex-col justify-between transition-colors cursor-default"
-                >
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] dark:bg-[#1C2030] border border-[#E6E2D8] dark:border-[#282E40] flex items-center justify-center text-[#141414] dark:text-white mb-3.5">
-                      {agent.icon}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  {
+                    icon: <FiFileText size={16} />,
+                    name: "Resume Agent",
+                    badge: "Semantic ATS",
+                    desc: "Indexes resumes in Qdrant Vector DB with Google Gemini reasoning to identify critical keyword and architectural gaps.",
+                  },
+                  {
+                    icon: <FiVideo size={16} />,
+                    name: "Interview Agent",
+                    badge: "Proctored Simulator",
+                    desc: "Conducts realistic multi-turn technical coding and HR simulations with live Monaco Editor execution.",
+                  },
+                  {
+                    icon: <FiBarChart2 size={16} />,
+                    name: "Feedback Agent",
+                    badge: "Logic & Code Diagnostics",
+                    desc: "Evaluates edge cases, algorithmic efficiency, and communication clarity to return structured grading reports.",
+                  },
+                  {
+                    icon: <FiMap size={16} />,
+                    name: "Roadmap Agent",
+                    badge: "Agentic Curricula",
+                    desc: "Builds custom multi-week learning paths backed by real-time web verification and YouTube tutorials.",
+                  },
+                ].map((agent) => (
+                  <div
+                    key={agent.name}
+                    data-magnetic
+                    data-magnetic-color="#ffffffff"
+                    className="group gsap-agent-card relative z-10 rounded-xl border border-[#DCD7CB] dark:border-[#222634] bg-white hover:bg-[#141414] hover:border-[#141414] dark:bg-[#141722] dark:hover:bg-black dark:hover:border-black p-5 shadow-xs flex flex-col justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out cursor-default"
+                  >
+                    <div>
+                      <div className="w-8 h-8 rounded-lg bg-[#FAF9F5] group-hover:bg-white/10 dark:bg-[#1C2030] dark:group-hover:bg-white/10 border border-[#E6E2D8] group-hover:border-white/15 dark:border-[#282E40] dark:group-hover:border-white/15 flex items-center justify-center text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-white mb-3.5 transition-colors duration-300">
+                        {agent.icon}
+                      </div>
+                      <h3 className="font-bold text-sm text-[#141414] group-hover:text-white dark:text-white dark:group-hover:text-white mb-0.5 transition-colors duration-300">
+                        {agent.name}
+                      </h3>
+                      <span className="text-[10px] font-mono text-black/40 group-hover:text-white/50 dark:text-white/40 dark:group-hover:text-white/50 uppercase tracking-wider block mb-2.5 transition-colors duration-300">
+                        {agent.badge}
+                      </span>
+                      <p className="text-xs text-black/60 group-hover:text-white/75 dark:text-white/60 dark:group-hover:text-white/75 leading-relaxed font-normal transition-colors duration-300">
+                        {agent.desc}
+                      </p>
                     </div>
-                    <h3 className="font-bold text-sm text-[#141414] dark:text-white mb-0.5">
-                      {agent.name}
-                    </h3>
-                    <span className="text-[10px] font-mono text-black/40 dark:text-white/40 uppercase tracking-wider block mb-2.5">
-                      {agent.badge}
-                    </span>
-                    <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed font-normal">
-                      {agent.desc}
-                    </p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </MagneticCursor>
 
         {/* ── ARCHITECTURAL ADVANTAGES INFINITE SCROLL MARQUEE ── */}
         <section
